@@ -64,15 +64,15 @@ This file is used to track the major development phases, deliverables, and branc
 
 ## Phase 7: Local Knowledge Base (RAG) Integration for LLM
 - [ ] Branch : `feature/knowledge-base`
-- [ ] **7.1: Document Storage & Chunking Service (TDD)**
-  - [ ] Write unit tests for loading, parsing, and chunking local source documents (e.g., markdown/text files placed in a new `backend/knowledge/` directory).
-  - [ ] Implement `KnowledgeService` in `backend/app/services/knowledge_service.py` to manage document parsing and chunk indexing.
-- [ ] **7.2: Local Retrieval Mechanism (TDD)**
-  - [ ] Write tests for similarity/relevance retrieval (using lightweight local embedding models or efficient keyword retrieval like BM25 to operate offline on CPU).
-  - [ ] Implement the retrieval module to fetch top-K relevant knowledge chunks for a given user query.
+- [ ] **7.1: Document Storage & Lightweight Chunking Service (TDD)**
+  - [ ] Write unit tests for loading, parsing, and chunking local source documents into 100-200 word segments (with 20-word overlap) stored in `backend/knowledge/`.
+  - [ ] Implement `KnowledgeService` in `backend/app/services/knowledge_service.py` to manage efficient document parsing and chunk indexing.
+- [ ] **7.2: CPU-Optimized Lexical Retrieval Mechanism (TDD)**
+  - [ ] Write tests for relevance retrieval using fast lexical search (e.g., BM25 via `rank-bm25`) to ensure zero heavy embedding overhead and high CPU efficiency.
+  - [ ] Implement the retrieval module to fetch top-1 or top-2 relevant knowledge chunks for a given user query.
 - [ ] **7.3: LLM Context Augmentation & Prompt Integration (TDD)**
-  - [ ] Write integration tests verifying that retrieved knowledge snippets are correctly injected into the LLM prompt.
-  - [ ] Update `LLMService` and `ConversationService` to seamlessly blend retrieved context while strictly enforcing child-friendly, single-sentence response constraints.
+  - [ ] Write integration tests verifying that retrieved knowledge snippets are concisely injected into the LLM prompt without expanding context excessively.
+  - [ ] Update `LLMService` and `ConversationService` to blend retrieved context while strictly enforcing child-friendly, single-sentence response constraints.
 - [ ] **7.4: Verification & End-to-End Testing**
   - [ ] Create verification scripts (`verify_knowledge.py`) and update backend integration tests (`test_integration.py`).
-  - [ ] Perform full pipeline validation ensuring offline speed, memory efficiency, and accurate fact retrieval.
+  - [ ] Perform full pipeline validation ensuring offline speed, low memory usage, and accurate fact retrieval.
