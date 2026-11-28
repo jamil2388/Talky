@@ -59,8 +59,8 @@ This file is used to track the major development phases, deliverables, and branc
 - [ ] Refine local model configurations and quantization to optimize execution speed on standard hardware.
 - [x] Humanize the voice of the TTS
 - [x] Plan another phase for adding knowledge base for the LLM
-- [x] Perform full-pipeline manual and automated testing to ensure offline reliability and child-appropriate conversation guidelines.
-- [x] Dockerize the project
+- [ ] Dockerize the project (1 failed attempt at commit 1101970) 
+- [ ] Perform full-pipeline manual and automated testing to ensure offline reliability and child-appropriate conversation guidelines.
 
 ## Phase 7: Local Knowledge Base (RAG) Integration for LLM
 - [ ] Branch : `feature/knowledge-base`
