@@ -57,6 +57,9 @@ cd ../frontend
 npm install
 ```
 
+### 4. Knowledge Base Setup (Optional RAG Source Files):
+Create a `backend/knowledge/` directory and add `.txt` files containing child-friendly facts, stories, or Q&As (e.g., `animals.txt`, `space.txt`). The local RAG pipeline automatically loads, chunks, and uses these files for context augmentation.
+
 ## Usage
 
 ### Test-Driven Development (TDD) Workflow
