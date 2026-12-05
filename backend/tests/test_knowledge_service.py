@@ -28,3 +28,32 @@ def test_knowledge_service_chunking():
 
     assert overlap_words_in_chunk0 == overlap_words_in_chunk1
 
+def test_knowledge_service_retrieval():
+    '''
+    Passing determininstic queries to ensure they retrieve perfectly relevant results
+
+    We need to make sure that -
+    For query on topic X, the result contains the phrase X
+    For query on topic Y, the result contains the phrase Y
+    '''
+
+    query_1 = "Tell me something about penguins"
+    query_2 = "Where do lions live?"
+
+    service = KnowledgeService()
+
+    result_1 = service.retrieve_knowledge(query_1)
+    result_2 = service.retrieve_knowledge(query_2)
+
+    assert isinstance(result_1, str)
+    assert isinstance(result_2, str)
+
+    assert "penguin" in result_1.lower()
+    assert "lion" in result_2.lower()
+
+
+
+
+
+
+

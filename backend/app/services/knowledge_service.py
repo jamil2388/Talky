@@ -1,5 +1,6 @@
 import os
 from app.config import get_backend_dir
+from rank_bm25 import BM25Okapi
 
 class KnowledgeService:
     def __init__(self, knowledge_dir: str = None):
@@ -26,7 +27,7 @@ class KnowledgeService:
         return documents
 
 
-    def chunk_text(self, text: str, chunk_size: int = 100, overlap: int = 20) -> list:
+    def chunk_text(self, text: str, chunk_size: int = 20, overlap: int = 10) -> list:
         """
         Splits a large text into smaller, overlapping chunks of words.
         
@@ -62,3 +63,26 @@ class KnowledgeService:
                 break
 
         return chunks
+
+    def retrieve_knowledge(self, query: str) -> str:
+        '''
+        Retrieves knowledge from a query.
+
+        Example :
+        query : "Tell me about penguins"
+        knowledge : "Penguins are arctic mammals ....."
+
+        This function will use bm_25 to retrieve the top_n relevant results from the query
+        '''
+
+        documents = self.load_documents() # A dict of the individual docs
+        unified_document = " ".join(list(documents.values())) # Joining all the documents as a single string before chunking
+        chunked_docs = self.chunk_text(unified_document) # List of chunk strings
+        corpus = [doc.lower().split(" ") for doc in chunked_docs] # List of tokenized chunk strings
+        tokenized_query = query.lower().split()
+
+        bm25 = BM25Okapi(corpus)
+        result = bm25.get_top_n(tokenized_query, corpus, n=1)
+        sentence = " ".join(result[0])
+
+        return sentence
