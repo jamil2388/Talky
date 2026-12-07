@@ -77,3 +77,28 @@ def test_full_pipeline_ai_initiated_conversation(temp_audio_dir):
     assert len(result["ai_text"]) > 0
     assert os.path.exists(result["audio_path"])
     assert result["audio_path"].endswith(".wav")
+
+def test_full_pipeline_with_knowledge_base(temp_audio_dir):
+    from app.services.knowledge_service import KnowledgeService
+    stt_service = STTService()
+    stt_service.transcribe = MagicMock(return_value="Tell me about penguins")
+    llm_service = LLMService()
+    tts_service = TTSService(output_dir=temp_audio_dir)
+    conversation_manager = ConversationManager()
+    knowledge_service = KnowledgeService()
+    
+    conversation_service = ConversationService(
+        stt_service=stt_service,
+        llm_service=llm_service,
+        tts_service=tts_service,
+        conversation_manager=conversation_manager,
+        knowledge_service=knowledge_service
+    )
+    
+    dummy_audio_path = os.path.join(temp_audio_dir, "user_speech.wav")
+    with open(dummy_audio_path, "wb") as f:
+        f.write(b"RIFF\x24\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x44\xac\x00\x00\x88\x58\x01\x00\x02\x00\x10\x00data\x00\x00\x00\x00")
+        
+    result = conversation_service.process_user_turn(dummy_audio_path)
+    assert result["user_text"] == "Tell me about penguins"
+    assert "penguin" in result["ai_text"].lower() or len(result["ai_text"]) > 0

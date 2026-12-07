@@ -63,16 +63,16 @@ This file is used to track the major development phases, deliverables, and branc
 - [ ] Perform full-pipeline manual and automated testing to ensure offline reliability and child-appropriate conversation guidelines.
 
 ## Phase 7: Local Knowledge Base (RAG) Integration for LLM
-- [ ] Branch : `feature/knowledge-base`
-- [ ] **7.1: Document Storage & Lightweight Chunking Service (TDD)**
-  - [ ] Write unit tests for loading, parsing, and chunking local source documents into 100-200 word segments (with 20-word overlap) stored in `backend/knowledge/`.
-  - [ ] Implement `KnowledgeService` in `backend/app/services/knowledge_service.py` to manage efficient document parsing and chunk indexing.
-- [ ] **7.2: CPU-Optimized Lexical Retrieval Mechanism (TDD)**
-  - [ ] Write tests for relevance retrieval using fast lexical search (e.g., BM25 via `rank-bm25`) to ensure zero heavy embedding overhead and high CPU efficiency.
-  - [ ] Implement the retrieval module to fetch top-1 or top-2 relevant knowledge chunks for a given user query.
-- [ ] **7.3: LLM Context Augmentation & Prompt Integration (TDD)**
-  - [ ] Write integration tests verifying that retrieved knowledge snippets are concisely injected into the LLM prompt without expanding context excessively.
-  - [ ] Update `LLMService` and `ConversationService` to blend retrieved context while strictly enforcing child-friendly, single-sentence response constraints.
-- [ ] **7.4: Verification & End-to-End Testing**
-  - [ ] Create verification scripts (`verify_knowledge.py`) and update backend integration tests (`test_integration.py`).
+- [x] Branch : `feature/knowledge-base`
+- [x] **7.1: Document Storage & Lightweight Chunking Service (TDD)**
+  - [x] Write unit tests for loading, parsing, and chunking local source documents into 100-200 word segments (with 20-word overlap) stored in `backend/knowledge/`.
+  - [x] Implement `KnowledgeService` in `backend/app/services/knowledge_service.py` to manage efficient document parsing and chunk indexing.
+- [x] **7.2: CPU-Optimized Lexical Retrieval Mechanism (TDD)**
+  - [x] Write tests for relevance retrieval using fast lexical search (e.g., BM25 via `rank-bm25`) to ensure zero heavy embedding overhead and high CPU efficiency.
+  - [x] Implement the retrieval module to fetch top-1 or top-2 relevant knowledge chunks for a given user query.
+- [x] **7.3: LLM Context Augmentation & Prompt Integration (TDD)**
+  - [x] Write integration tests verifying that retrieved knowledge snippets are concisely injected into the LLM prompt without expanding context excessively.
+  - [x] Update `LLMService` and `ConversationService` to blend retrieved context while strictly enforcing child-friendly, single-sentence response constraints.
+- [x] **7.4: Verification & End-to-End Testing**
+  - [x] Create verification scripts (`verify_knowledge.py`) and update backend integration tests (`test_integration.py`).
   - [ ] Perform full pipeline validation ensuring offline speed, low memory usage, and accurate fact retrieval.

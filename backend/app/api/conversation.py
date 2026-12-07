@@ -4,6 +4,7 @@ from app.services.stt_service import STTService
 from app.services.llm_service import LLMService
 from app.services.tts_service import TTSService
 from app.services.conversation_manager import ConversationManager
+from app.services.knowledge_service import KnowledgeService
 from app.services.conversation_service import ConversationService
 from app.config import RECORDED_AUDIO_DIR, GENERATED_AUDIO_DIR, MAX_AUDIO_FILES, cleanup_audio_files
 import os
@@ -32,11 +33,13 @@ def get_conversation_service():
     llm_service = LLMService()
     tts_service = TTSService(output_dir=GENERATED_AUDIO_DIR)
     conversation_manager = ConversationManager()
+    knowledge_service = KnowledgeService()
     return ConversationService(
         stt_service=stt_service,
         llm_service=llm_service,
         tts_service=tts_service,
-        conversation_manager=conversation_manager
+        conversation_manager=conversation_manager,
+        knowledge_service=knowledge_service
     )
 
 @router.post("/start", response_model=StartConversationResponse)
