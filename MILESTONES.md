@@ -57,6 +57,7 @@ This file is used to track the major development phases, deliverables, and branc
 - [x] Create a central config file for the parameters for backend and frontend
 - [ ] Add latency instrumentation tests to benchmark local pipeline execution.
 - [ ] Refine local model configurations and quantization to optimize execution speed on standard hardware.
+- [ ] Perform prompt engineering to make suitable output to continue conversation.
 - [x] Humanize the voice of the TTS
 - [x] Plan another phase for adding knowledge base for the LLM
 - [ ] Dockerize the project (1 failed attempt at commit 1101970) 
